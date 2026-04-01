@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>for you</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  color:white;
+  overflow-x:hidden;
+
+  background: radial-gradient(circle at top, #2b2e4a, #121225);
+}
+
+/* soft glow */
+body::before {
+  content:'';
+  position:fixed;
+  width:300px;
+  height:300px;
+  background:rgba(255, 209, 220, 0.15);
+  filter:blur(120px);
+  top:10%;
+  left:20%;
+  z-index:-1;
+}
+
+section {
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+/* TEXT ANIMATION */
+.text {
+  font-family:'Playfair Display', serif;
+  font-size:22px;
+  max-width:600px;
+  line-height:1.8;
+
+  opacity:0;
+  transform:translateY(40px);
+  filter:blur(6px);
+
+  transition: all 1.2s ease;
+}
+
+.show {
+  opacity:1;
+  transform:translateY(0);
+  filter:blur(0);
+}
+
+/* BUTTON */
+button {
+  margin-top:20px;
+  padding:12px 24px;
+  border:none;
+  border-radius:25px;
+  background:#ffd1dc;
+  color:#333;
+  cursor:pointer;
+}
+
+/* FLOATING IMAGES */
+.floating {
+  position:fixed;
+  width:70px;
+  border-radius:15px;
+  opacity:0.5;
+  z-index:-1;
+  animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform:translateY(0); }
+  50% { transform:translateY(-15px); }
+  100% { transform:translateY(0); }
+}
+
+.img1 { top:10%; left:5%; }
+.img2 { top:20%; right:5%; }
+.img3 { bottom:15%; left:10%; }
+.img4 { bottom:20%; right:10%; }
+.img5 { top:50%; left:3%; }
+.img6 { top:60%; right:3%; }
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING PHOTOS -->
+<img src="foto1.jpg" class="floating img1">
+<img src="foto2.jpg" class="floating img2">
+<img src="foto3.jpg" class="floating img3">
+<img src="foto4.jpg" class="floating img4">
+<img src="foto5.jpg" class="floating img5">
+<img src="foto6.jpg" class="floating img6">
+
+<audio id="music" loop>
+  <source src="palagi.mp3" type="audio/mpeg">
+</audio>
+
+<!-- CONTENT -->
+<section>
+  <div class="text">hi…<br><br>i made this for you</div>
+  <button onclick="start()">tap slowly</button>
+</section>
+
+<section>
+  <div class="text">before you continue…<br><br>are you ready?</div>
+  <button onclick="next()">yeah</button>
+  <button onclick="next()">i guess…</button>
+</section>
+
+<section><div class="text">do you remember how we met?</div></section>
+<section><div class="text">it started with a simple hello</div></section>
+<section><div class="text">but somehow… it didn’t stay that way</div></section>
+<section><div class="text">lapu-lapu city and jakarta<br><br>but it never felt that far</div></section>
+<section><div class="text">talking to you became part of my day</div></section>
+<section><div class="text">i notice how you care</div></section>
+<section><div class="text">even when you complain about me</div></section>
+<section><div class="text">those small things feel real</div></section>
+<section><div class="text">and your random cute sounds… i like them</div></section>
+<section><div class="text">this feels different… quieter but deeper</div></section>
+<section><div class="text">with you, i can talk about anything</div></section>
+<section><div class="text">i’m still growing… but i want to grow with you</div></section>
+<section><div class="text">i want something real</div></section>
+<section><div class="text">i know age matters to you</div></section>
+<section><div class="text">but maturity is about responsibility</div></section>
+<section><div class="text">maybe… let me show you that</div></section>
+<section><div class="text">because… i like you</div></section>
+
+<section>
+  <div class="text">if you feel like responding…</div>
+  <button onclick="goIG()">let’s talk more</button>
+  <button onclick="goIG()">i need time</button>
+  <button onclick="goIG()">this made me smile</button>
+</section>
+
+<script>
+const sections = document.querySelectorAll('section');
+
+function showOnScroll(){
+  sections.forEach(sec=>{
+    const top = sec.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      sec.querySelector('.text').classList.add('show');
+    }
+  });
+}
+
+window.addEventListener('scroll', showOnScroll);
+
+/* MUSIC START (WAJIB INTERAKSI USER DI MOBILE) */
+function start(){
+  const music = document.getElementById('music');
+  music.currentTime = 0;
+  music.play();
+
+  window.scrollBy({
+    top: window.innerHeight,
+    behavior: 'smooth'
+  });
+}
+
+function next(){
+  window.scrollBy({
+    top: window.innerHeight,
+    behavior: 'smooth'
+  });
+}
+
+function goIG(){
+  window.location.href = "https://instagram.com/Larasetiaageng";
+}
+</script>
+
+</body>
+</html>
